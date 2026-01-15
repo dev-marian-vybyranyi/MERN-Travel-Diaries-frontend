@@ -5,7 +5,7 @@ import Auth from "./auth/Auth";
 import Add from "./diaries/Add";
 import Diaries from "./diaries/Diaries";
 import DiaryUpdate from "./diaries/DiaryUpdate";
-import Header from "./header/Header";
+import Header from "./Header/Header";
 import Home from "./home/Home";
 import Profile from "./profile/Profile";
 import { authActions } from "./store";
