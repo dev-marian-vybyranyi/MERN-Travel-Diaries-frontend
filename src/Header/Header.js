@@ -1,14 +1,25 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { AppBar, Tab, Tabs, Toolbar } from "@mui/material";
 import ModeOfTravelIcon from "@mui/icons-material/ModeOfTravel";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 const linksArr = ["home", "diaries", "auth"];
 const loggedInLinks = ["home", "diaries", "add", "profile"];
 const Header = () => {
   const isLoggedIn = useSelector((state) => state.isLoggedIn);
 
-  const [value, setValue] = useState();
+  const [value, setValue] = useState(0);
+  const location = useLocation();
+
+  useEffect(() => {
+    const path = location.pathname.split("/")[1];
+    const links = isLoggedIn ? loggedInLinks : linksArr;
+    const index = links.indexOf(path || "home");
+    if (index !== -1) {
+      setValue(index);
+    }
+  }, [location.pathname, isLoggedIn]);
+
   return (
     <AppBar sx={{ bgcolor: "transparent", position: "sticky" }}>
       <Toolbar>
